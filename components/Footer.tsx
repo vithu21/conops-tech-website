@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { organization, siteDescription, siteName } from "@/lib/site";
-import { services } from "@/lib/services";
 
 export default function Footer() {
   return (
     <footer className="relative border-t border-slate-200 bg-[#f5f7fa]">
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 lg:px-8">
         <div className="rounded-2xl border border-slate-200 bg-white p-8 lg:p-12">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-6 lg:col-span-2">
               <div className="flex items-center gap-3">
                 <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-[#f5f7fa] p-2">
@@ -45,22 +44,6 @@ export default function Footer() {
                   </a>
                 </p>
               </div>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-slate-900">Services</h3>
-              <ul className="space-y-3 text-sm text-slate-600">
-                {services.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="transition hover:text-accent"
-                    >
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div className="space-y-4">
