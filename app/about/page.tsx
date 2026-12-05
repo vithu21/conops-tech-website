@@ -6,12 +6,12 @@ import {
   webPageJsonLd,
 } from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
-import { features, siteName } from "@/lib/site";
+import { features, geo, siteName } from "@/lib/site";
 import { services } from "@/lib/services";
 
 const title = "About Us";
 const description =
-  "Learn how ConOps Tech helps ambitious teams modernize with IT strategy, cloud engineering, automation, and reliable support.";
+  "Learn how ConOps Tech builds websites, web apps, and custom IT products—plus cloud, automation, and IT strategy—for teams in Sri Lanka and worldwide.";
 
 export const metadata = buildPageMetadata({
   title,
@@ -45,10 +45,11 @@ export default function AboutPage() {
             Connecting operations with modern IT
           </h1>
           <p className="text-lg leading-relaxed text-white/75">
-            {siteName} is an IT services partner focused on practical outcomes.
-            We help organizations clarify strategy, modernize platforms, and
-            automate the work that slows teams down—so technology supports
-            growth instead of creating friction.
+            {siteName} is an IT services and product engineering partner based
+            in {geo.country}. We help organizations build websites, web
+            applications, and custom IT products—and modernize with cloud,
+            automation, and reliable support—so technology supports growth
+            instead of creating friction.
           </p>
         </div>
 
@@ -56,16 +57,19 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold text-white">What we believe</h2>
           <p>
             Buzzwords do not ship products. We start with the outcomes you need—
-            faster releases, cleaner operations, clearer ownership—and reverse
-            engineer the architecture, tooling, and support model that get you
-            there. Engagements are collaborative: we transfer knowledge so your
-            team can run what we build.
+            a converting website, a usable web app, a shippable IT product,
+            faster releases, cleaner operations—and reverse engineer the
+            architecture, tooling, and support model that get you there.
+            Engagements are collaborative: we transfer knowledge so your team
+            can run what we build.
           </p>
           <p>
-            Our work spans cloud platforms, enterprise automation, ERP and
-            business systems, AI-assisted workflows, and day-to-day IT support.
-            Whether you need a roadmap, a delivery partner, or ongoing coverage,
-            we keep communication transparent and recommendations honest.
+            Our work spans website creation, web application development,
+            custom software and IT products, cloud platforms, enterprise
+            automation, ERP and business systems, AI-assisted workflows, and
+            day-to-day IT support. {geo.description} Whether you need a
+            roadmap, a delivery partner, or ongoing coverage, we keep
+            communication transparent and recommendations honest.
           </p>
         </section>
 

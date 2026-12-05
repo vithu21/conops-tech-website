@@ -18,8 +18,18 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroBubbleBackground from "@/components/HeroBubbleBackground";
 import PageAtmosphere from "@/components/PageAtmosphere";
-import { features, organization, siteName } from "@/lib/site";
+import { features, geo, organization, siteFaqs, siteName } from "@/lib/site";
 import { services } from "@/lib/services";
+
+const buildFocusSlugs = [
+  "website-development",
+  "web-application-development",
+  "custom-software-products",
+] as const;
+
+const buildFocusServices = buildFocusSlugs
+  .map((slug) => services.find((service) => service.slug === slug))
+  .filter((service): service is (typeof services)[number] => Boolean(service));
 
 const ContactForm = dynamic(() => import("@/components/ContactForm"));
 
@@ -59,20 +69,20 @@ const fadeIn: Variants = {
 };
 
 export default function HomePage() {
-  const [showSplash, setShowSplash] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
-    const splashShown = sessionStorage.getItem("splashShown");
-    if (splashShown === "true") return;
+    if (sessionStorage.getItem("splashShown") === "true") {
+      const skip = window.setTimeout(() => setShowSplash(false), 0);
+      return () => window.clearTimeout(skip);
+    }
 
-    const start = window.setTimeout(() => setShowSplash(true), 0);
     const end = window.setTimeout(() => {
       setShowSplash(false);
       sessionStorage.setItem("splashShown", "true");
     }, 2800);
 
     return () => {
-      window.clearTimeout(start);
       window.clearTimeout(end);
     };
   }, []);
@@ -82,6 +92,7 @@ export default function HomePage() {
       <AnimatePresence>
         {showSplash && (
           <motion.div
+            data-splash
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#01030b]"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -90,7 +101,7 @@ export default function HomePage() {
           >
             <motion.div
               className="flex flex-col items-center gap-4"
-              initial={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 1, scale: 1 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
@@ -176,7 +187,7 @@ export default function HomePage() {
                   {siteName}
                 </h1>
                 <p className="text-sm uppercase tracking-[0.4rem] text-white/60">
-                  IT Services & Solutions
+                  Websites, Web Apps & IT Products
                 </p>
               </div>
 
@@ -193,8 +204,9 @@ export default function HomePage() {
                   Connecting Your Operations
                 </motion.p>
                 <p className="mx-auto max-w-3xl text-lg text-white/80 sm:text-xl">
-                  We deliver cloud infrastructure, automation, and strategic IT
-                  services that help your business scale efficiently.
+                  ConOps Tech builds websites, web applications, and custom IT
+                  products—alongside cloud, automation, and IT strategy—for
+                  teams in {geo.country} and worldwide.
                 </p>
               </div>
 
@@ -212,6 +224,65 @@ export default function HomePage() {
                   Explore Services
                 </Link>
               </div>
+            </motion.section>
+
+            <motion.section
+              className="relative space-y-10"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={fadeInUp}
+            >
+              <div className="space-y-4 text-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.4rem] text-accent">
+                  What We Build
+                </p>
+                <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+                  Websites, web apps, and IT products
+                </h2>
+                <p className="mx-auto max-w-3xl text-base text-white/80 sm:text-lg">
+                  Looking for website creation, web application development, or
+                  custom software? {siteName} delivers product-ready digital
+                  experiences from discovery through launch and support.
+                </p>
+              </div>
+
+              <motion.div
+                className="relative grid gap-6 md:grid-cols-3"
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+              >
+                {buildFocusServices.map((service) => (
+                  <motion.article
+                    key={service.slug}
+                    variants={fadeInUp}
+                    className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition hover:border-accent/40 hover:bg-white/10"
+                  >
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 text-3xl">
+                      {service.icon}
+                    </div>
+                    <h3 className="text-xl font-semibold text-white">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="transition hover:text-accent"
+                      >
+                        {service.title}
+                      </Link>
+                    </h3>
+                    <p className="text-sm leading-relaxed text-white/70">
+                      {service.shortDescription}
+                    </p>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="mt-auto text-sm font-medium text-accent transition hover:underline"
+                    >
+                      Learn more →
+                    </Link>
+                  </motion.article>
+                ))}
+              </motion.div>
             </motion.section>
 
             <motion.section
@@ -322,6 +393,50 @@ export default function HomePage() {
                   </motion.article>
                 ))}
               </motion.div>
+            </motion.section>
+
+            <motion.section
+              className="relative space-y-8"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={fadeInUp}
+            >
+              <div className="space-y-4 text-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.4rem] text-accent">
+                  FAQ
+                </p>
+                <h2 className="text-3xl font-bold text-white sm:text-4xl">
+                  Common questions about our IT services
+                </h2>
+                <p className="mx-auto max-w-3xl text-base text-white/80 sm:text-lg">
+                  Clear answers for teams comparing website, web app, and IT
+                  product partners in {geo.country} and abroad.
+                </p>
+              </div>
+              <div className="mx-auto max-w-3xl space-y-4">
+                {siteFaqs.map((faq) => (
+                  <details
+                    key={faq.question}
+                    className="group rounded-2xl border border-white/10 bg-white/5 p-5 open:border-accent/30"
+                  >
+                    <summary className="cursor-pointer list-none text-left text-base font-semibold text-white marker:content-none [&::-webkit-details-marker]:hidden">
+                      <span className="flex items-start justify-between gap-4">
+                        {faq.question}
+                        <span
+                          className="text-accent transition group-open:rotate-45"
+                          aria-hidden
+                        >
+                          +
+                        </span>
+                      </span>
+                    </summary>
+                    <p className="mt-3 text-sm leading-relaxed text-white/70">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </motion.section>
 
             <motion.section

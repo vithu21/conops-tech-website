@@ -4,9 +4,17 @@ export const siteUrl =
 export const siteName = "ConOps Tech";
 
 export const siteDescription =
-  "ConOps Tech delivers modern IT strategy, cloud-native engineering, and automation services for ambitious teams.";
+  "ConOps Tech builds websites, web apps, and custom IT products—plus cloud, automation, and IT strategy—for teams in Sri Lanka and worldwide.";
 
-export const siteTitle = `${siteName} | IT Strategy & Engineering`;
+export const siteTitle = `${siteName} | Websites, Web Apps & IT Products`;
+
+export const geo = {
+  country: "Sri Lanka",
+  countryCode: "LK",
+  areaServed: ["Sri Lanka", "Worldwide"] as const,
+  description:
+    "Based in Sri Lanka and delivering remote IT services worldwide.",
+} as const;
 
 export const organization = {
   email: "hello.conopstech@gmail.com",
@@ -19,6 +27,34 @@ export const organization = {
     "https://wa.me/94755373553",
   ],
 } as const;
+
+export const siteFaqs = [
+  {
+    question: "Does ConOps Tech build websites?",
+    answer:
+      "Yes. ConOps Tech designs and develops business and marketing websites with responsive UI, technical SEO foundations, analytics, and maintainable content workflows for companies in Sri Lanka and worldwide.",
+  },
+  {
+    question: "Do you develop web applications?",
+    answer:
+      "Yes. We build custom web applications and portals—dashboards, booking systems, customer portals, and API-backed platforms—using modern stacks such as React and Next.js.",
+  },
+  {
+    question: "Can you deliver custom software and IT products?",
+    answer:
+      "Yes. ConOps Tech provides product engineering for custom software, SaaS platforms, and packaged IT products from MVP through production releases and ongoing feature delivery.",
+  },
+  {
+    question: "Where does ConOps Tech serve clients?",
+    answer:
+      "We are based in Sri Lanka and serve clients across Sri Lanka as well as remote engagements worldwide.",
+  },
+  {
+    question: "How can I contact ConOps Tech?",
+    answer:
+      "Email hello.conopstech@gmail.com, call +94 75 537 3553, message us on WhatsApp, or use the contact form at conopstech.com/contact.",
+  },
+] as const;
 
 export const ogImagePath = "/opengraph-image";
 

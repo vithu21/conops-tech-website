@@ -1,4 +1,10 @@
 import HomePage from "@/components/HomePage";
+import {
+  JsonLd,
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  webPageJsonLd,
+} from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteDescription, siteTitle } from "@/lib/site";
 
@@ -9,5 +15,20 @@ export const metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  return <HomePage />;
+  return (
+    <>
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/",
+          name: siteTitle,
+          description: siteDescription,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "Home", path: "/" }])}
+      />
+      <JsonLd data={faqPageJsonLd()} />
+      <HomePage />
+    </>
+  );
 }

@@ -12,6 +12,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { siteName } from "@/lib/site";
 import {
   getServiceBySlug,
+  getServiceSeoDescription,
   getServiceSlugs,
   services,
 } from "@/lib/services";
@@ -39,8 +40,8 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: service.title,
-    description: service.shortDescription,
+    title: `${service.title} | ${service.keywords.slice(0, 2).join(" & ")}`,
+    description: getServiceSeoDescription(service),
     path: `/services/${service.slug}`,
   });
 }
@@ -61,7 +62,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         data={webPageJsonLd({
           path: `/services/${service.slug}`,
           name: `${service.title} | ${siteName}`,
-          description: service.shortDescription,
+          description: getServiceSeoDescription(service),
         })}
       />
       <JsonLd data={serviceJsonLd(service)} />
@@ -93,6 +94,19 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <p className="text-base leading-relaxed text-white/70">
             {service.description}
           </p>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-white">Focus areas</h2>
+            <ul className="flex flex-wrap gap-2">
+              {service.keywords.map((keyword) => (
+                <li
+                  key={keyword}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.12rem] text-white/70"
+                >
+                  {keyword}
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
 
         <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">

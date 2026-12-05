@@ -64,11 +64,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#01030b] text-white`}
         suppressHydrationWarning
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("splashShown")==="true"){document.documentElement.classList.add("splash-skip")}}catch(e){}`,
+          }}
+        />
         <JsonLd data={organizationGraph()} />
         {children}
       </body>

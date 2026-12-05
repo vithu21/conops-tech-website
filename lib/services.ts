@@ -173,6 +173,90 @@ export const services: Service[] = [
       "Governed AI usage your stakeholders can trust",
     ],
   },
+  {
+    slug: "website-development",
+    icon: "🌐",
+    title: "Website Design & Development",
+    shortDescription:
+      "High-performance marketing and business websites designed to convert visitors into customers.",
+    description:
+      "ConOps Tech builds websites that represent your brand clearly and perform under real traffic. We handle discovery, information architecture, responsive UI, content structure, and technical SEO so pages load fast and rank for the queries that matter. Delivery covers corporate sites, landing pages, and multi-page marketing experiences with analytics, forms, and CMS-friendly content where you need it. Whether you are launching a new company site in Sri Lanka or refreshing an international brand presence, we ship accessible, maintainable front ends with clear handoff documentation so your team can keep content fresh after go-live.",
+    keywords: [
+      "website creation",
+      "website development",
+      "web design",
+      "business website",
+      "SEO website",
+      "corporate website Sri Lanka",
+    ],
+    benefits: [
+      "Discovery workshops that clarify goals, audience, and conversion paths",
+      "Responsive design and accessible front-end implementation",
+      "Technical SEO foundations: metadata, structure, sitemap, and performance",
+      "Analytics, forms, and CMS-ready content workflows",
+    ],
+    outcomes: [
+      "A website that loads fast and communicates your offer clearly",
+      "Stronger discovery through search-friendly pages and structure",
+      "A maintainable site your team can update without guesswork",
+    ],
+  },
+  {
+    slug: "web-application-development",
+    icon: "💻",
+    title: "Web Application Development",
+    shortDescription:
+      "Custom web apps and portals that digitize workflows, dashboards, and customer experiences.",
+    description:
+      "When spreadsheets and disconnected tools stop scaling, ConOps Tech designs and builds web applications tailored to how your organization works. We deliver secure, cloud-ready apps—customer portals, internal tools, booking systems, admin dashboards, and API-backed platforms—using modern stacks such as React and Next.js. Engagements typically include requirements discovery, UX flows, frontend and backend development, authentication, integrations, testing, and deployment. You get a product your users can rely on, with observability and a roadmap for iteration after launch, whether you serve teams in Sri Lanka or customers worldwide.",
+    keywords: [
+      "web app development",
+      "web application development",
+      "custom web app",
+      "SaaS development",
+      "portal development",
+      "Next.js React",
+    ],
+    benefits: [
+      "Product discovery and UX flows grounded in real user tasks",
+      "Full-stack delivery: UI, APIs, auth, and data models",
+      "Integrations with CRM, payments, ERP, and third-party systems",
+      "Secure deployment, monitoring, and iteration roadmap",
+    ],
+    outcomes: [
+      "A web app that replaces fragile manual processes",
+      "Faster workflows for staff and better experiences for customers",
+      "A foundation you can extend as features and traffic grow",
+    ],
+  },
+  {
+    slug: "custom-software-products",
+    icon: "📦",
+    title: "Custom Software & IT Products",
+    shortDescription:
+      "Product engineering for custom software, SaaS platforms, and packaged IT solutions.",
+    description:
+      "ConOps Tech helps you turn ideas into shippable IT products—not just prototypes. We partner on product definition, architecture, MVP delivery, and ongoing feature releases for SaaS platforms, internal products, and customer-facing software. Our team balances speed with quality: clear backlog priorities, automated testing where it reduces risk, and cloud infrastructure that scales with adoption. From early validation through production hardening, we focus on usable software, measurable outcomes, and ownership so you can sell, operate, or extend the product with confidence across Sri Lanka and international markets.",
+    keywords: [
+      "IT products",
+      "custom software",
+      "software product development",
+      "SaaS product",
+      "product engineering",
+      "MVP development",
+    ],
+    benefits: [
+      "Product discovery, MVP scoping, and release planning",
+      "Architecture and engineering for scalable SaaS and custom software",
+      "Quality practices: testing, CI/CD, and production readiness",
+      "Post-launch roadmap support for features and reliability",
+    ],
+    outcomes: [
+      "A market-ready software product with a clear ownership model",
+      "Shorter time from idea to usable release",
+      "A platform ready to grow users, features, and revenue",
+    ],
+  },
 ];
 
 export function getServiceBySlug(slug: string): Service | undefined {
@@ -181,4 +265,14 @@ export function getServiceBySlug(slug: string): Service | undefined {
 
 export function getServiceSlugs(): string[] {
   return services.map((service) => service.slug);
+}
+
+export function getServiceSeoDescription(service: Service, maxLength = 160): string {
+  const keywordLead = service.keywords.slice(0, 3).join(", ");
+  const candidate = `${service.shortDescription} Keywords: ${keywordLead}.`;
+  if (candidate.length <= maxLength) return candidate;
+
+  const trimmed = service.description.replace(/\s+/g, " ").trim();
+  if (trimmed.length <= maxLength) return trimmed;
+  return `${trimmed.slice(0, maxLength - 1).trimEnd()}…`;
 }

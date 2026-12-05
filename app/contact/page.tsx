@@ -14,7 +14,7 @@ const ContactForm = dynamic(() => import("@/components/ContactForm"));
 
 const title = "Contact";
 const description =
-  "Contact ConOps Tech for IT strategy, cloud engineering, automation, ERP, support, and AI solutions. We respond with practical next steps.";
+  "Contact ConOps Tech in Sri Lanka for website development, web apps, custom IT products, cloud, automation, and IT strategy. We respond with practical next steps.";
 
 export const metadata = buildPageMetadata({
   title,

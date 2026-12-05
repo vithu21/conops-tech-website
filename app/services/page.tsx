@@ -11,7 +11,7 @@ import { services } from "@/lib/services";
 
 const title = "IT Services";
 const description =
-  "Explore ConOps Tech services: cloud solutions, enterprise automation, IT strategy, ERP, support, and AI-driven systems.";
+  "Explore ConOps Tech services: website development, web apps, custom IT products, cloud, automation, IT strategy, ERP, support, and AI.";
 
 export const metadata = buildPageMetadata({
   title,
@@ -45,9 +45,10 @@ export default function ServicesPage() {
             Complete IT solutions for ambitious teams
           </h1>
           <p className="text-lg leading-relaxed text-white/75">
-            From strategy and cloud platforms to automation, ERP, support, and
-            AI, {siteName} delivers services designed for measurable operational
-            outcomes—not one-off projects that fade after launch.
+            From website creation and web application development to custom IT
+            products, cloud platforms, automation, ERP, support, and AI,{" "}
+            {siteName} delivers services designed for measurable outcomes—not
+            one-off projects that fade after launch.
           </p>
         </div>
 
