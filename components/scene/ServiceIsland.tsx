@@ -114,7 +114,7 @@ export default function ServiceIsland({
                 e.stopPropagation();
                 go();
               }}
-              className="rounded-lg border border-white/15 bg-[#06080f] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white/90 transition hover:border-accent/50 hover:text-accent"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-800 transition hover:border-accent/50 hover:text-accent"
               style={{
                 opacity: hovered ? 1 : 0.72,
                 transform: hovered ? "scale(1.05)" : "scale(1)",

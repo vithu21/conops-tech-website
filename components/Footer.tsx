@@ -5,13 +5,13 @@ import { services } from "@/lib/services";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-[#06080f]">
+    <footer className="relative border-t border-slate-200 bg-[#f5f7fa]">
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 lg:px-8">
-        <div className="rounded-2xl border border-white/10 bg-[#0f1524] p-8 lg:p-12">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 lg:p-12">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-6 lg:col-span-2">
               <div className="flex items-center gap-3">
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#06080f] p-2">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-[#f5f7fa] p-2">
                   <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#F8F9FA] p-1">
                     <Image
                       src="/logo-2.png"
@@ -22,12 +22,12 @@ export default function Footer() {
                     />
                   </div>
                 </div>
-                <span className="text-xl font-bold text-white">{siteName}</span>
+                <span className="text-xl font-bold text-slate-900">{siteName}</span>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-white/70">
+              <p className="max-w-md text-sm leading-relaxed text-slate-600">
                 {siteDescription}
               </p>
-              <div className="space-y-2 text-sm text-white/60">
+              <div className="space-y-2 text-sm text-slate-600">
                 <p>
                   <a
                     href={`mailto:${organization.email}`}
@@ -48,8 +48,8 @@ export default function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-white">Services</h3>
-              <ul className="space-y-3 text-sm text-white/70">
+              <h3 className="text-sm font-semibold text-slate-900">Services</h3>
+              <ul className="space-y-3 text-sm text-slate-600">
                 {services.map((service) => (
                   <li key={service.slug}>
                     <Link
@@ -64,8 +64,8 @@ export default function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-white">Quick Links</h3>
-              <ul className="space-y-3 text-sm text-white/70">
+              <h3 className="text-sm font-semibold text-slate-900">Quick Links</h3>
+              <ul className="space-y-3 text-sm text-slate-600">
                 <li>
                   <Link href="/about" className="transition hover:text-accent">
                     About
@@ -105,8 +105,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
-            <p className="text-sm text-white/60">
+          <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-slate-200 pt-8 sm:flex-row">
+            <p className="text-sm text-slate-500">
               Copyright © {new Date().getFullYear()} {siteName}. All Rights Reserved.
             </p>
 
@@ -118,7 +118,7 @@ export default function Footer() {
                 href={organization.sameAs[0]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#06080f] text-white/70 transition hover:border-accent/40 hover:text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/40 hover:text-accent"
                 aria-label="LinkedIn"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
@@ -129,7 +129,7 @@ export default function Footer() {
                 href={organization.sameAs[1]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#06080f] text-white/70 transition hover:border-accent/40 hover:text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/40 hover:text-accent"
                 aria-label="Facebook"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
@@ -140,7 +140,7 @@ export default function Footer() {
                 href={organization.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#06080f] text-white/70 transition hover:border-accent/40 hover:text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/40 hover:text-accent"
                 aria-label="WhatsApp"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>

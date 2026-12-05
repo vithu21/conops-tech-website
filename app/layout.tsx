@@ -8,7 +8,7 @@ import {
   siteTitle,
   siteUrl,
 } from "@/lib/site";
-import "./globals.css";
+import "../styles/globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -61,7 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${outfit.variable} antialiased bg-[#06080f] text-white`}
+        className={`${outfit.variable} antialiased bg-[#f5f7fa] text-slate-900`}
         suppressHydrationWarning
       >
         <script

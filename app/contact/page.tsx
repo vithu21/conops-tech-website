@@ -40,23 +40,23 @@ export default function ContactPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
-        <div className="grid min-w-0 gap-10 rounded-2xl border border-white/10 bg-[#0f1524] p-4 sm:p-8 md:grid-cols-[1.1fr_1fr] lg:p-12">
+        <div className="grid min-w-0 gap-10 rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 md:grid-cols-[1.1fr_1fr] lg:p-12">
           <div className="min-w-0 space-y-6">
             <p className="text-sm font-medium text-accent">
               Contact us
             </p>
-            <h1 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl md:text-5xl">
               Ready to transform your IT operations?
             </h1>
-            <p className="text-base leading-relaxed text-white/70">
+            <p className="text-base leading-relaxed text-slate-600">
               Share your requirements and we&apos;ll respond with a tailored
               strategy, timelines, and honest advice. Every engagement starts
               with a conversation about outcomes, not buzzwords.
             </p>
 
-            <div className="space-y-3 text-sm text-white/70">
+            <div className="space-y-3 text-sm text-slate-600">
               <p>
-                <span className="text-white/50">Email: </span>
+                <span className="text-slate-500">Email: </span>
                 <a
                   href={`mailto:${organization.email}`}
                   className="text-accent hover:underline"
@@ -65,7 +65,7 @@ export default function ContactPage() {
                 </a>
               </p>
               <p>
-                <span className="text-white/50">Phone: </span>
+                <span className="text-slate-500">Phone: </span>
                 <a
                   href={`tel:${organization.telephone}`}
                   className="text-accent hover:underline"
@@ -74,7 +74,7 @@ export default function ContactPage() {
                 </a>
               </p>
               <p>
-                <span className="text-white/50">WhatsApp: </span>
+                <span className="text-slate-500">WhatsApp: </span>
                 <a
                   href={organization.whatsapp}
                   target="_blank"
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-white/80 transition hover:border-accent/40 hover:text-accent"
+                className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/50 hover:text-accent"
               >
                 <Linkedin className="h-6 w-6" strokeWidth={1.5} aria-hidden />
               </a>
@@ -104,13 +104,13 @@ export default function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-white/80 transition hover:border-accent/40 hover:text-accent"
+                className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/50 hover:text-accent"
               >
                 <Facebook className="h-6 w-6" strokeWidth={1.5} aria-hidden />
               </a>
             </div>
 
-            <p className="text-sm text-white/55">
+            <p className="text-sm text-slate-500">
               Prefer to browse first? See our{" "}
               <Link href="/services" className="text-accent hover:underline">
                 services

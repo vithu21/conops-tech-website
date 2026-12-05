@@ -41,10 +41,10 @@ export default function AboutPage() {
           <p className="text-sm font-medium text-accent">
             About {siteName}
           </p>
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
             Connecting operations with modern IT
           </h1>
-          <p className="text-lg leading-relaxed text-white/75">
+          <p className="text-lg leading-relaxed text-slate-600">
             {siteName} is an IT services and product engineering partner based
             in {geo.country}. We help organizations build websites, web
             applications, and custom IT products—and modernize with cloud,
@@ -53,8 +53,8 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <section className="mx-auto mt-16 max-w-3xl space-y-5 text-base leading-relaxed text-white/75">
-          <h2 className="text-2xl font-bold text-white">What we believe</h2>
+        <section className="mx-auto mt-16 max-w-3xl space-y-5 text-base leading-relaxed text-slate-600">
+          <h2 className="text-2xl font-bold text-slate-900">What we believe</h2>
           <p>
             Buzzwords do not ship products. We start with the outcomes you need—
             a converting website, a usable web app, a shippable IT product,
@@ -75,8 +75,8 @@ export default function AboutPage() {
 
         <section className="mt-16 space-y-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-white">How we work</h2>
-            <p className="mt-3 text-white/70">
+            <h2 className="text-3xl font-bold text-slate-900">How we work</h2>
+            <p className="mt-3 text-slate-600">
               Principles that show up in every engagement.
             </p>
           </div>
@@ -84,10 +84,10 @@ export default function AboutPage() {
             {features.map((feature) => (
               <article
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-[#0f1524] p-6"
+                className="rounded-2xl border border-slate-200 bg-white p-6"
               >
-                <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">
+                <h3 className="text-lg font-semibold text-slate-900">{feature.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
                   {feature.description}
                 </p>
               </article>
@@ -97,8 +97,8 @@ export default function AboutPage() {
 
         <section className="mt-16 space-y-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-white">Capabilities</h2>
-            <p className="mt-3 text-white/70">
+            <h2 className="text-3xl font-bold text-slate-900">Capabilities</h2>
+            <p className="mt-3 text-slate-600">
               Explore the services we deliver for growing teams.
             </p>
           </div>
@@ -107,13 +107,13 @@ export default function AboutPage() {
               <li key={service.slug}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="flex h-full flex-col gap-2 rounded-2xl border border-white/10 bg-[#0f1524] p-5 transition hover:border-accent/35"
+                  className="flex h-full flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-accent/50"
                 >
                   <span className="text-2xl" aria-hidden>
                     {service.icon}
                   </span>
-                  <span className="font-semibold text-white">{service.title}</span>
-                  <span className="text-sm text-white/65">
+                  <span className="font-semibold text-slate-900">{service.title}</span>
+                  <span className="text-sm text-slate-500">
                     {service.shortDescription}
                   </span>
                 </Link>
@@ -125,7 +125,7 @@ export default function AboutPage() {
         <div className="mt-16 flex justify-center">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-base font-semibold text-[#06080f] transition hover:bg-accent/90"
+            className="btn-primary px-8 py-4 text-base"
           >
             Talk to our team
           </Link>

@@ -81,31 +81,31 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </p>
           <div className="flex items-center gap-4">
             <span
-              className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-[#0f1524] text-3xl"
+              className="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-white text-3xl"
               aria-hidden
             >
               {service.icon}
             </span>
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
               {service.title}
             </h1>
           </div>
-          <p className="text-lg text-white/80">{service.shortDescription}</p>
-          <p className="text-base leading-relaxed text-white/70">
+          <p className="text-lg text-slate-600">{service.shortDescription}</p>
+          <p className="text-base leading-relaxed text-slate-600">
             {service.description}
           </p>
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-white">Focus areas</h2>
-            <p className="text-sm leading-relaxed text-white/70">
+            <h2 className="text-xl font-bold text-slate-900">Focus areas</h2>
+            <p className="text-sm leading-relaxed text-slate-600">
               {service.keywords.join(" · ")}
             </p>
           </section>
         </div>
 
         <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
-          <section className="rounded-2xl border border-white/10 bg-[#0f1524] p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-white">What you get</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white/75">
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-slate-900">What you get</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
               {service.benefits.map((benefit) => (
                 <li key={benefit} className="flex gap-3">
                   <span className="mt-1 text-accent" aria-hidden>
@@ -117,9 +117,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-[#0f1524] p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-white">Outcomes</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white/75">
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-slate-900">Outcomes</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
               {service.outcomes.map((outcome) => (
                 <li key={outcome} className="flex gap-3">
                   <span className="mt-1 text-accent" aria-hidden>
@@ -135,11 +135,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <div className="mx-auto mt-12 max-w-3xl text-center">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-base font-semibold text-[#06080f] transition hover:bg-accent/90"
+            className="btn-primary px-8 py-4 text-base"
           >
             Discuss {service.title}
           </Link>
-          <p className="mt-4 text-sm text-white/55">
+          <p className="mt-4 text-sm text-slate-500">
             Or browse{" "}
             <Link href="/services" className="text-accent hover:underline">
               all services
@@ -149,19 +149,19 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </div>
 
         <section className="mx-auto mt-20 max-w-5xl space-y-6">
-          <h2 className="text-2xl font-bold text-white">Related services</h2>
+          <h2 className="text-2xl font-bold text-slate-900">Related services</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {related.map((item) => (
               <Link
                 key={item.slug}
                 href={`/services/${item.slug}`}
-                className="rounded-2xl border border-white/10 bg-[#0f1524] p-5 transition hover:border-accent/35"
+                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-accent/50"
               >
                 <span className="text-2xl" aria-hidden>
                   {item.icon}
                 </span>
-                <p className="mt-3 font-semibold text-white">{item.title}</p>
-                <p className="mt-2 text-sm text-white/65">{item.shortDescription}</p>
+                <p className="mt-3 font-semibold text-slate-900">{item.title}</p>
+                <p className="mt-2 text-sm text-slate-500">{item.shortDescription}</p>
               </Link>
             ))}
           </div>

@@ -150,16 +150,16 @@ export default function ContactForm() {
   if (!mounted) {
     return (
       <div
-        className="min-w-0 w-full space-y-4 overflow-x-hidden rounded-2xl border border-white/10 bg-[#0f1524] p-4 sm:p-6"
+        className="min-w-0 w-full space-y-4 overflow-x-hidden rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"
         aria-label="Contact form loading"
       >
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="h-12 min-w-0 rounded-2xl bg-white/5 sm:h-14" />
-          <div className="h-12 min-w-0 rounded-2xl bg-white/5 sm:h-14" />
+          <div className="h-12 min-w-0 rounded-xl bg-slate-100 sm:h-14" />
+          <div className="h-12 min-w-0 rounded-xl bg-slate-100 sm:h-14" />
         </div>
-        <div className="h-12 min-w-0 rounded-2xl bg-white/5 sm:h-14" />
-        <div className="h-28 min-w-0 rounded-2xl bg-white/5 sm:h-36" />
-        <div className="h-12 min-w-0 rounded-2xl bg-white/5" />
+        <div className="h-12 min-w-0 rounded-xl bg-slate-100 sm:h-14" />
+        <div className="h-28 min-w-0 rounded-xl bg-slate-100 sm:h-36" />
+        <div className="h-12 min-w-0 rounded-xl bg-slate-100" />
       </div>
     );
   }
@@ -168,13 +168,13 @@ export default function ContactForm() {
     <form
       aria-label="Contact form"
       onSubmit={handleSubmit}
-      className="min-w-0 w-full space-y-4 overflow-x-hidden rounded-2xl border border-white/10 bg-[#0f1524] p-4 sm:p-6"
+      className="min-w-0 w-full space-y-4 overflow-x-hidden rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"
     >
       <div className="grid gap-4 md:grid-cols-2">
-        <label className="flex min-w-0 flex-col gap-2 text-sm text-white/70">
+        <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
           Name
           <input
-            className="min-w-0 w-full rounded-xl border border-white/15 bg-[#06080f] px-4 py-3 text-base text-white outline-none transition focus:border-accent"
+            className="min-w-0 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             type="text"
             name="name"
             value={values.name}
@@ -184,10 +184,10 @@ export default function ContactForm() {
             required
           />
         </label>
-        <label className="flex min-w-0 flex-col gap-2 text-sm text-white/70">
+        <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
           Email
           <input
-            className="min-w-0 w-full rounded-xl border border-white/15 bg-[#06080f] px-4 py-3 text-base text-white outline-none transition focus:border-accent"
+            className="min-w-0 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             type="email"
             name="email"
             autoComplete="email"
@@ -200,12 +200,12 @@ export default function ContactForm() {
         </label>
       </div>
       <div className="flex min-w-0 flex-col gap-2">
-        <label htmlFor="phone-input" className="text-sm text-white/70">
+        <label htmlFor="phone-input" className="text-sm text-slate-600">
           Phone Number
         </label>
         <div
           ref={dropdownRef}
-          className="flex min-w-0 overflow-visible rounded-xl border border-white/15 bg-[#06080f] outline-none transition duration-200 focus-within:border-accent"
+          className="flex min-w-0 overflow-visible rounded-xl border border-slate-200 bg-white outline-none transition duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20"
         >
           {/* Country code dropdown (searchable) */}
           <div className="relative z-0 shrink-0">
@@ -216,7 +216,7 @@ export default function ContactForm() {
                 e.stopPropagation();
                 setDropdownOpen((o) => !o);
               }}
-              className="flex h-full min-h-[48px] min-w-0 shrink-0 items-center gap-1 border-r border-white/10 bg-[#0f1524] px-2.5 py-3 text-left text-sm text-white outline-none transition hover:bg-white/5 focus:bg-white/5 sm:min-h-[52px] sm:gap-1.5 sm:px-4 sm:text-base"
+              className="flex h-full min-h-[48px] min-w-0 shrink-0 items-center gap-1 border-r border-slate-200 bg-white px-2.5 py-3 text-left text-sm text-slate-900 outline-none transition hover:bg-slate-50 focus:bg-slate-50 sm:min-h-[52px] sm:gap-1.5 sm:px-4 sm:text-base"
               aria-haspopup="listbox"
               aria-expanded={dropdownOpen}
               aria-label="Country code"
@@ -228,16 +228,16 @@ export default function ContactForm() {
             </button>
             {dropdownOpen && (
               <div
-                className="absolute left-0 top-full z-50 mt-1 flex max-h-72 min-w-[12rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0f1524] sm:min-w-[14rem]"
+                className="absolute left-0 top-full z-50 mt-1 flex max-h-72 min-w-[12rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white sm:min-w-[14rem]"
                 role="listbox"
               >
-                <div className="shrink-0 border-b border-white/10 px-2 py-1.5">
+                <div className="shrink-0 border-b border-slate-200 px-2 py-1.5">
                   <input
                     type="text"
                     placeholder="Search country..."
                     value={dropdownSearch}
                     onChange={(e) => setDropdownSearch(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white placeholder-white/50 outline-none focus:border-accent/50"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                     aria-label="Search country"
                   />
                 </div>
@@ -251,8 +251,8 @@ export default function ContactForm() {
                           setDropdownOpen(false);
                           setDropdownSearch("");
                         }}
-                        className={`w-full px-3 py-2.5 text-left text-sm transition hover:bg-white/10 ${
-                          countryCode === c.code ? "bg-accent/20 text-accent" : "text-white"
+                        className={`w-full px-3 py-2.5 text-left text-sm transition hover:bg-slate-50 ${
+                          countryCode === c.code ? "bg-slate-100 text-accent" : "text-slate-900"
                         }`}
                       >
                         {c.label}
@@ -260,7 +260,7 @@ export default function ContactForm() {
                     </li>
                   ))}
                   {filteredCountries.length === 0 && (
-                    <li className="px-3 py-2 text-sm text-white/50">No match</li>
+                    <li className="px-3 py-2 text-sm text-slate-400">No match</li>
                   )}
                 </ul>
               </div>
@@ -276,7 +276,7 @@ export default function ContactForm() {
             onChange={(e) => handlePhoneChange(e.target.value)}
             onBlur={handlePhoneBlur}
             placeholder="75 537 3553"
-            className="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 text-base text-white placeholder-white/40 outline-none sm:px-4"
+            className="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 text-base text-slate-900 placeholder-slate-400 outline-none sm:px-4"
             aria-required
             aria-invalid={!!phoneError}
             aria-describedby={phoneError ? "phone-error" : undefined}
@@ -288,10 +288,10 @@ export default function ContactForm() {
           </p>
         )}
       </div>
-      <label className="flex min-w-0 flex-col gap-2 text-sm text-white/70">
+      <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
         Message
         <textarea
-          className="min-h-[120px] w-full min-w-0 rounded-xl border border-white/15 bg-[#06080f] px-4 py-3 text-base text-white outline-none transition focus:border-accent sm:min-h-[140px]"
+          className="min-h-[120px] w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 sm:min-h-[140px]"
           name="message"
           value={values.message}
           onChange={(event) =>
@@ -304,12 +304,12 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-xl bg-accent px-5 py-3 text-base font-semibold text-[#06080f] transition hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary w-full px-5 py-3 text-base disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? "Sending..." : "Reach out"}
         </button>
         {status && (
-          <p className="text-sm text-white/70" role="status">
+          <p className="text-sm text-slate-600" role="status">
             {status}
           </p>
         )}

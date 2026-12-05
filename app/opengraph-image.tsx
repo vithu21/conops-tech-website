@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#06080f",
-          color: "#e8edf5",
+          background: "#f5f7fa",
+          color: "#0f172a",
         }}
       >
         <div
@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            color: "#2dd4bf",
+            color: "#0f766e",
             fontSize: 28,
             fontWeight: 600,
           }}
@@ -38,11 +38,11 @@ export default function OpenGraphImage() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 10,
-              background: "#0f1524",
-              border: "1px solid rgba(232, 237, 245, 0.12)",
+              background: "#ffffff",
+              border: "1px solid #e2e8f0",
               fontSize: 20,
               fontWeight: 700,
-              color: "#2dd4bf",
+              color: "#12355b",
             }}
           >
             CT
@@ -58,6 +58,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.1,
               letterSpacing: "-0.03em",
               maxWidth: 900,
+              color: "#12355b",
             }}
           >
             Websites, Web Apps & IT Products
@@ -66,7 +67,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 28,
               lineHeight: 1.4,
-              color: "rgba(232, 237, 245, 0.72)",
+              color: "#64748b",
               maxWidth: 820,
             }}
           >

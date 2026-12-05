@@ -92,7 +92,7 @@ export default function HomePage() {
         {showSplash && (
           <motion.div
             data-splash
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#06080f]"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#f5f7fa]"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: "easeInOut" }}
@@ -105,7 +105,7 @@ export default function HomePage() {
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <div className="relative flex h-36 w-36 items-center justify-center rounded-2xl border border-white/10 bg-[#0f1524] p-5">
+              <div className="relative flex h-36 w-36 items-center justify-center rounded-2xl border border-slate-200 bg-white p-5">
                 <div className="relative z-10 h-24 w-24 overflow-hidden rounded-xl bg-[#F8F9FA] p-2">
                   <Image
                     src="/logo-2.png"
@@ -136,7 +136,7 @@ export default function HomePage() {
               variants={fadeIn}
             >
               <div className="relative z-10 flex flex-col items-center gap-6 text-center">
-                <div className="relative flex h-36 w-36 items-center justify-center rounded-2xl border border-white/10 bg-[#0f1524] p-5">
+                <div className="relative flex h-36 w-36 items-center justify-center rounded-2xl border border-slate-200 bg-white p-5">
                   <div className="relative z-10 h-24 w-24 overflow-hidden rounded-xl bg-[#F8F9FA] p-2">
                     <Image
                       src="/logo-2.png"
@@ -148,19 +148,19 @@ export default function HomePage() {
                     />
                   </div>
                 </div>
-                <h1 className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+                <h1 className="text-5xl font-bold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
                   {siteName}
                 </h1>
-                <p className="text-sm text-white/60">
+                <p className="text-sm text-slate-500">
                   Websites, web apps, and IT products
                 </p>
               </div>
 
               <div className="relative z-10 space-y-6 text-center">
-                <p className="text-2xl font-semibold text-white sm:text-3xl">
+                <p className="text-2xl font-semibold text-slate-900 sm:text-3xl">
                   Connecting Your Operations
                 </p>
-                <p className="mx-auto max-w-3xl text-lg text-white/75 sm:text-xl">
+                <p className="mx-auto max-w-3xl text-lg text-slate-600 sm:text-xl">
                   ConOps Tech builds websites, web applications, and custom IT
                   products—alongside cloud, automation, and IT strategy—for
                   teams in {geo.country} and worldwide.
@@ -170,13 +170,13 @@ export default function HomePage() {
               <div className="relative z-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-base font-semibold text-[#06080f] transition hover:bg-accent/90"
+                  className="btn-primary px-8 py-4 text-base"
                 >
                   Get Started
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#0f1524] px-8 py-4 text-base font-semibold text-white transition hover:border-white/25 hover:bg-white/5"
+                  className="btn-secondary px-8 py-4 text-base"
                 >
                   Explore Services
                 </Link>
@@ -192,10 +192,10 @@ export default function HomePage() {
             >
               <div className="space-y-4 text-center">
                 <p className="text-sm font-medium text-accent">What we build</p>
-                <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+                <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl lg:text-5xl">
                   Websites, web apps, and IT products
                 </h2>
-                <p className="mx-auto max-w-3xl text-base text-white/75 sm:text-lg">
+                <p className="mx-auto max-w-3xl text-base text-slate-600 sm:text-lg">
                   Looking for website creation, web application development, or
                   custom software? {siteName} delivers product-ready digital
                   experiences from discovery through launch and support.
@@ -213,12 +213,12 @@ export default function HomePage() {
                   <motion.article
                     key={service.slug}
                     variants={fadeInUp}
-                    className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0f1524] p-6 transition hover:border-accent/35"
+                    className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-accent/50"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-2xl">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa] text-2xl">
                       {service.icon}
                     </div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-xl font-semibold text-slate-900">
                       <Link
                         href={`/services/${service.slug}`}
                         className="transition hover:text-accent"
@@ -226,7 +226,7 @@ export default function HomePage() {
                         {service.title}
                       </Link>
                     </h3>
-                    <p className="text-sm leading-relaxed text-white/70">
+                    <p className="text-sm leading-relaxed text-slate-600">
                       {service.shortDescription}
                     </p>
                     <Link
@@ -249,10 +249,10 @@ export default function HomePage() {
             >
               <div className="space-y-4 text-center">
                 <p className="text-sm font-medium text-accent">Why choose us</p>
-                <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+                <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl lg:text-5xl">
                   Excellence in IT Solutions
                 </h2>
-                <p className="mx-auto max-w-3xl text-base text-white/75 sm:text-lg">
+                <p className="mx-auto max-w-3xl text-base text-slate-600 sm:text-lg">
                   Expert team delivering measurable results for your business.
                 </p>
               </div>
@@ -270,13 +270,13 @@ export default function HomePage() {
                     <motion.article
                       key={feature.title}
                       variants={fadeInUp}
-                      className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0f1524] p-6 transition hover:border-accent/35"
+                      className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-accent/50"
                     >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa]">
                         <IconComponent className="h-6 w-6 text-accent" />
                       </div>
-                      <h3 className="text-xl font-bold text-white">{feature.title}</h3>
-                      <p className="text-sm leading-relaxed text-white/70">
+                      <h3 className="text-xl font-bold text-slate-900">{feature.title}</h3>
+                      <p className="text-sm leading-relaxed text-slate-600">
                         {feature.description}
                       </p>
                     </motion.article>
@@ -295,14 +295,14 @@ export default function HomePage() {
             >
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-white/60">Our services</p>
-                  <h2 className="text-3xl font-bold text-white sm:text-4xl">
+                  <p className="text-sm font-medium text-slate-500">Our services</p>
+                  <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
                     Complete IT Solutions
                   </h2>
                 </div>
                 <Link
                   href="/services"
-                  className="rounded-xl border border-white/15 bg-[#0f1524] px-5 py-2 text-sm text-white/75 transition hover:border-accent/40 hover:text-accent"
+                  className="rounded-xl border border-slate-200 bg-white px-5 py-2 text-sm text-slate-600 transition hover:border-accent/50 hover:text-accent"
                 >
                   View all
                 </Link>
@@ -319,12 +319,12 @@ export default function HomePage() {
                   <motion.article
                     key={service.slug}
                     variants={fadeInUp}
-                    className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0f1524] p-6 transition hover:border-accent/35"
+                    className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-accent/50"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-2xl">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa] text-2xl">
                       {service.icon}
                     </div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-xl font-semibold text-slate-900">
                       <Link
                         href={`/services/${service.slug}`}
                         className="transition hover:text-accent"
@@ -332,7 +332,7 @@ export default function HomePage() {
                         {service.title}
                       </Link>
                     </h3>
-                    <p className="text-sm leading-relaxed text-white/70">
+                    <p className="text-sm leading-relaxed text-slate-600">
                       {service.shortDescription}
                     </p>
                     <Link
@@ -355,10 +355,10 @@ export default function HomePage() {
             >
               <div className="space-y-4 text-center">
                 <p className="text-sm font-medium text-accent">FAQ</p>
-                <h2 className="text-3xl font-bold text-white sm:text-4xl">
+                <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
                   Common questions about our IT services
                 </h2>
-                <p className="mx-auto max-w-3xl text-base text-white/75 sm:text-lg">
+                <p className="mx-auto max-w-3xl text-base text-slate-600 sm:text-lg">
                   Clear answers for teams comparing website, web app, and IT
                   product partners in {geo.country} and abroad.
                 </p>
@@ -367,9 +367,9 @@ export default function HomePage() {
                 {siteFaqs.map((faq) => (
                   <details
                     key={faq.question}
-                    className="group rounded-xl border border-white/10 bg-[#0f1524] p-5 open:border-accent/30"
+                    className="group rounded-xl border border-slate-200 bg-white p-5 open:border-accent/40"
                   >
-                    <summary className="cursor-pointer list-none text-left text-base font-semibold text-white marker:content-none [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none text-left text-base font-semibold text-slate-900 marker:content-none [&::-webkit-details-marker]:hidden">
                       <span className="flex items-start justify-between gap-4">
                         {faq.question}
                         <span className="text-accent" aria-hidden>
@@ -377,7 +377,7 @@ export default function HomePage() {
                         </span>
                       </span>
                     </summary>
-                    <p className="mt-3 text-sm leading-relaxed text-white/70">
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
                       {faq.answer}
                     </p>
                   </details>
@@ -387,7 +387,7 @@ export default function HomePage() {
 
             <motion.section
               id="contact"
-              className="grid min-w-0 gap-6 rounded-2xl border border-white/10 bg-[#0f1524] p-4 sm:gap-8 sm:p-6 md:grid-cols-[1.2fr_1fr] md:gap-8 md:p-8 lg:p-12"
+              className="grid min-w-0 gap-6 rounded-2xl border border-slate-200 bg-white p-4 sm:gap-8 sm:p-6 md:grid-cols-[1.2fr_1fr] md:gap-8 md:p-8 lg:p-12"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
@@ -395,10 +395,10 @@ export default function HomePage() {
             >
               <div className="min-w-0 space-y-6">
                 <p className="text-sm font-medium text-accent">Contact us</p>
-                <h2 className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+                <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl">
                   Ready to Transform Your IT Operations?
                 </h2>
-                <p className="text-sm leading-relaxed text-white/70 sm:text-base">
+                <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
                   Share your requirements and we&apos;ll respond with a tailored
                   strategy, timelines, and honest advice. Every engagement starts
                   with a conversation about outcomes, not buzzwords.
@@ -412,7 +412,7 @@ export default function HomePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-white/80 transition hover:border-accent/40 hover:text-accent"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/50 hover:text-accent"
                   >
                     <Linkedin className="h-6 w-6" strokeWidth={1.5} aria-hidden />
                   </a>
@@ -421,7 +421,7 @@ export default function HomePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-white/80 transition hover:border-accent/40 hover:text-accent"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/50 hover:text-accent"
                   >
                     <Facebook className="h-6 w-6" strokeWidth={1.5} aria-hidden />
                   </a>
@@ -430,7 +430,7 @@ export default function HomePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp"
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-white/80 transition hover:border-accent/40 hover:text-accent"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-[#f5f7fa] text-slate-600 transition hover:border-accent/50 hover:text-accent"
                   >
                     <svg
                       className="h-6 w-6 [&>path]:fill-current"
