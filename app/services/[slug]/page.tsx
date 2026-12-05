@@ -76,12 +76,12 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <article className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
         <div className="mx-auto max-w-3xl space-y-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.4rem] text-accent">
+          <p className="text-sm font-medium text-accent">
             Service
           </p>
           <div className="flex items-center gap-4">
             <span
-              className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 text-4xl"
+              className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-[#0f1524] text-3xl"
               aria-hidden
             >
               {service.icon}
@@ -96,21 +96,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </p>
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-white">Focus areas</h2>
-            <ul className="flex flex-wrap gap-2">
-              {service.keywords.map((keyword) => (
-                <li
-                  key={keyword}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.12rem] text-white/70"
-                >
-                  {keyword}
-                </li>
-              ))}
-            </ul>
+            <p className="text-sm leading-relaxed text-white/70">
+              {service.keywords.join(" · ")}
+            </p>
           </section>
         </div>
 
         <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
-          <section className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
+          <section className="rounded-2xl border border-white/10 bg-[#0f1524] p-6 sm:p-8">
             <h2 className="text-xl font-bold text-white">What you get</h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white/75">
               {service.benefits.map((benefit) => (
@@ -124,7 +117,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </ul>
           </section>
 
-          <section className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
+          <section className="rounded-2xl border border-white/10 bg-[#0f1524] p-6 sm:p-8">
             <h2 className="text-xl font-bold text-white">Outcomes</h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white/75">
               {service.outcomes.map((outcome) => (
@@ -142,7 +135,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <div className="mx-auto mt-12 max-w-3xl text-center">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-primary to-accent px-8 py-4 text-base font-semibold uppercase tracking-[0.2rem] text-white transition hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-base font-semibold text-[#06080f] transition hover:bg-accent/90"
           >
             Discuss {service.title}
           </Link>
@@ -162,7 +155,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <Link
                 key={item.slug}
                 href={`/services/${item.slug}`}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-accent/40 hover:bg-white/10"
+                className="rounded-2xl border border-white/10 bg-[#0f1524] p-5 transition hover:border-accent/35"
               >
                 <span className="text-2xl" aria-hidden>
                   {item.icon}

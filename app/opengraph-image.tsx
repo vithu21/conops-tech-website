@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteName } from "@/lib/site";
 
-export const alt = `${siteName} — IT Strategy & Engineering`;
+export const alt = `${siteName} — Websites, Web Apps & IT Products`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(145deg, #01030b 0%, #0f172a 55%, #1e1b4b 100%)",
-          color: "#f8fafc",
+          background: "#06080f",
+          color: "#e8edf5",
         }}
       >
         <div
@@ -25,11 +25,9 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            color: "#10b981",
+            color: "#2dd4bf",
             fontSize: 28,
             fontWeight: 600,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
           }}
         >
           <div
@@ -40,10 +38,11 @@ export default function OpenGraphImage() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 10,
-              background: "rgba(16, 185, 129, 0.15)",
-              border: "1px solid rgba(16, 185, 129, 0.4)",
+              background: "#0f1524",
+              border: "1px solid rgba(232, 237, 245, 0.12)",
               fontSize: 20,
               fontWeight: 700,
+              color: "#2dd4bf",
             }}
           >
             CT
@@ -61,18 +60,18 @@ export default function OpenGraphImage() {
               maxWidth: 900,
             }}
           >
-            IT Strategy & Engineering
+            Websites, Web Apps & IT Products
           </div>
           <div
             style={{
               fontSize: 28,
               lineHeight: 1.4,
-              color: "rgba(248, 250, 252, 0.72)",
+              color: "rgba(232, 237, 245, 0.72)",
               maxWidth: 820,
             }}
           >
-            Modern IT strategy, cloud-native engineering, and automation for
-            ambitious teams.
+            Website development, web apps, and custom software—plus cloud,
+            automation, and IT strategy for teams worldwide.
           </div>
         </div>
       </div>

@@ -1,77 +1,18 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { organization, siteDescription, siteName } from "@/lib/site";
 import { services } from "@/lib/services";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#01030b]">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -bottom-20 left-0 right-0 h-64">
-          <svg
-            className="absolute bottom-0 w-full"
-            viewBox="0 0 1440 320"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden
-          >
-            <path
-              d="M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,133.3C672,117,768,107,864,112C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
-              fill="url(#waveGradient)"
-              opacity="0.3"
-            />
-            <path
-              d="M0,192L48,197.3C96,203,192,213,288,208C384,203,480,181,576,181.3C672,181,768,203,864,213.3C960,224,1056,224,1152,213.3C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
-              fill="url(#waveGradient2)"
-              opacity="0.2"
-            />
-            <defs>
-              <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#6366f1" stopOpacity="0.4" />
-                <stop offset="50%" stopColor="#10b981" stopOpacity="0.3" />
-                <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.4" />
-              </linearGradient>
-              <linearGradient id="waveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.3" />
-                <stop offset="50%" stopColor="#6366f1" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#10b981" stopOpacity="0.3" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-
-        <motion.div
-          className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-primary/20 blur-3xl"
-          animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute -right-20 top-32 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
-          animate={{ x: [0, -30, 0], y: [0, 20, 0], scale: [1, 1.2, 1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        />
-      </div>
-
+    <footer className="relative border-t border-white/10 bg-[#06080f]">
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 lg:px-8">
-        <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl lg:p-12">
+        <div className="rounded-2xl border border-white/10 bg-[#0f1524] p-8 lg:p-12">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-6 lg:col-span-2">
               <div className="flex items-center gap-3">
-                <div
-                  className="relative flex h-14 w-14 items-center justify-center rounded-[18px] p-2"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%)",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
-                  }}
-                >
-                  <div
-                    className="relative h-full w-full overflow-hidden rounded-[14px] p-1"
-                    style={{ backgroundColor: "#F8F9FA" }}
-                  >
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#06080f] p-2">
+                  <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#F8F9FA] p-1">
                     <Image
                       src="/logo-2.png"
                       alt={siteName}
@@ -87,10 +28,7 @@ export default function Footer() {
                 {siteDescription}
               </p>
               <div className="space-y-2 text-sm text-white/60">
-                <p className="flex items-center gap-2">
-                  <span className="text-accent" aria-hidden>
-                    📧
-                  </span>
+                <p>
                   <a
                     href={`mailto:${organization.email}`}
                     className="transition hover:text-accent"
@@ -98,10 +36,7 @@ export default function Footer() {
                     {organization.email}
                   </a>
                 </p>
-                <p className="flex items-center gap-2">
-                  <span className="text-accent" aria-hidden>
-                    📱
-                  </span>
+                <p>
                   <a
                     href={`tel:${organization.telephone}`}
                     className="transition hover:text-accent"
@@ -113,9 +48,7 @@ export default function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                Services.
-              </h3>
+              <h3 className="text-sm font-semibold text-white">Services</h3>
               <ul className="space-y-3 text-sm text-white/70">
                 {services.map((service) => (
                   <li key={service.slug}>
@@ -131,9 +64,7 @@ export default function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                Quick Links.
-              </h3>
+              <h3 className="text-sm font-semibold text-white">Quick Links</h3>
               <ul className="space-y-3 text-sm text-white/70">
                 <li>
                   <Link href="/about" className="transition hover:text-accent">
@@ -187,7 +118,7 @@ export default function Footer() {
                 href={organization.sameAs[0]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-all duration-200 hover:scale-110 hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#06080f] text-white/70 transition hover:border-accent/40 hover:text-accent"
                 aria-label="LinkedIn"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
@@ -198,7 +129,7 @@ export default function Footer() {
                 href={organization.sameAs[1]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-all duration-200 hover:scale-110 hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#06080f] text-white/70 transition hover:border-accent/40 hover:text-accent"
                 aria-label="Facebook"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
@@ -209,7 +140,7 @@ export default function Footer() {
                 href={organization.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-all duration-200 hover:scale-110 hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#06080f] text-white/70 transition hover:border-accent/40 hover:text-accent"
                 aria-label="WhatsApp"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>

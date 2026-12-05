@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import type { Group } from "three";
 import type { Service } from "@/lib/services";
 
-const ACCENTS = ["#6366f1", "#10b981", "#3b82f6"] as const;
+const ACCENTS = ["#2dd4bf", "#94a3b8", "#64748b"] as const;
 
 type ServiceIslandProps = {
   service: Service;
@@ -114,7 +114,7 @@ export default function ServiceIsland({
                 e.stopPropagation();
                 go();
               }}
-              className="rounded-lg border border-white/15 bg-[#01030b]/85 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-lg backdrop-blur-md transition hover:border-accent/50 hover:text-accent"
+              className="rounded-lg border border-white/15 bg-[#06080f] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white/90 transition hover:border-accent/50 hover:text-accent"
               style={{
                 opacity: hovered ? 1 : 0.72,
                 transform: hovered ? "scale(1.05)" : "scale(1)",

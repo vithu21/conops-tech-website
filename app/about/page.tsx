@@ -38,7 +38,7 @@ export default function AboutPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
         <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.4rem] text-accent">
+          <p className="text-sm font-medium text-accent">
             About {siteName}
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
@@ -84,7 +84,7 @@ export default function AboutPage() {
             {features.map((feature) => (
               <article
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+                className="rounded-2xl border border-white/10 bg-[#0f1524] p-6"
               >
                 <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/70">
@@ -107,7 +107,7 @@ export default function AboutPage() {
               <li key={service.slug}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="flex h-full flex-col gap-2 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-accent/40 hover:bg-white/10"
+                  className="flex h-full flex-col gap-2 rounded-2xl border border-white/10 bg-[#0f1524] p-5 transition hover:border-accent/35"
                 >
                   <span className="text-2xl" aria-hidden>
                     {service.icon}
@@ -125,7 +125,7 @@ export default function AboutPage() {
         <div className="mt-16 flex justify-center">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-primary to-accent px-8 py-4 text-base font-semibold uppercase tracking-[0.2rem] text-white transition hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-base font-semibold text-[#06080f] transition hover:bg-accent/90"
           >
             Talk to our team
           </Link>

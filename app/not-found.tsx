@@ -18,7 +18,7 @@ export default function NotFound() {
   return (
     <SiteShell>
       <div className="mx-auto flex max-w-3xl flex-col items-center px-4 py-24 text-center lg:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.4rem] text-accent">
+        <p className="text-sm font-medium text-accent">
           404
         </p>
         <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">
@@ -34,19 +34,19 @@ export default function NotFound() {
         >
           <Link
             href="/"
-            className="rounded-xl bg-gradient-to-r from-primary to-accent px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+            className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-[#06080f] transition hover:bg-accent/90"
           >
             Home
           </Link>
           <Link
             href="/services"
-            className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+            className="rounded-xl border border-white/15 bg-[#0f1524] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
           >
             Services
           </Link>
           <Link
             href="/contact"
-            className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+            className="rounded-xl border border-white/15 bg-[#0f1524] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
           >
             Contact
           </Link>

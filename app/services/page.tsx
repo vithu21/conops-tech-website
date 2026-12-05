@@ -38,8 +38,8 @@ export default function ServicesPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
         <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.4rem] text-accent">
-            Our Services
+          <p className="text-sm font-medium text-accent">
+            Our services
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Complete IT solutions for ambitious teams
@@ -56,9 +56,9 @@ export default function ServicesPage() {
           {services.map((service) => (
             <article
               key={service.slug}
-              className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition hover:border-accent/40 hover:bg-white/10"
+              className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0f1524] p-6 transition hover:border-accent/35"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 text-3xl">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#06080f] text-2xl">
                 {service.icon}
               </div>
               <h2 className="text-xl font-semibold text-white">
@@ -85,7 +85,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-16 rounded-3xl border border-white/10 bg-white/5 p-8 text-center sm:p-12">
+        <div className="mt-16 rounded-2xl border border-white/10 bg-[#0f1524] p-8 text-center sm:p-12">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">
             Not sure where to start?
           </h2>
@@ -95,7 +95,7 @@ export default function ServicesPage() {
           </p>
           <Link
             href="/contact"
-            className="mt-8 inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-primary to-accent px-8 py-4 text-base font-semibold uppercase tracking-[0.2rem] text-white transition hover:opacity-90"
+            className="mt-8 inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-base font-semibold text-[#06080f] transition hover:bg-accent/90"
           >
             Contact us
           </Link>
