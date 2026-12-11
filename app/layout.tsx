@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import ChristmasLights from "@/components/ChristmasLights";
 import { JsonLd, organizationGraph } from "@/components/JsonLd";
+import Snowfall from "@/components/Snowfall";
 import {
   ogImagePath,
   siteDescription,
@@ -70,6 +72,8 @@ export default function RootLayout({
           }}
         />
         <JsonLd data={organizationGraph()} />
+        <ChristmasLights />
+        <Snowfall />
         {children}
       </body>
     </html>

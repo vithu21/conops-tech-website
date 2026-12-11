@@ -75,3 +75,167 @@ h6 {
   border-color: #cbd5e1;
   background: #f8fafc;
 }
+
+/* December festive snowfall (active only when Snowfall mounts) */
+@keyframes snowfall-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 20px), 110vh, 0) rotate(360deg);
+  }
+}
+
+.snowfall-flake {
+  position: absolute;
+  top: -8px;
+  animation-name: snowfall-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snowfall-flake--star {
+  background: #1d4ed8;
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+  filter:
+    drop-shadow(0 0 5px rgba(29, 78, 216, 1))
+    drop-shadow(0 0 10px rgba(37, 99, 235, 0.85));
+}
+
+.snowfall-flake--snow {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #eff6ff 0%,
+    #93c5fd 45%,
+    #3b82f6 100%
+  );
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.75);
+}
+
+.snowfall-flake--ornament {
+  border-radius: 9999px;
+  box-shadow: 0 0 6px rgba(15, 23, 42, 0.25);
+}
+
+.snowfall-flake--ornament.snowfall-flake--red {
+  background: radial-gradient(circle at 30% 25%, #fecaca, #dc2626 55%, #991b1b);
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.7);
+}
+
+.snowfall-flake--ornament.snowfall-flake--green {
+  background: radial-gradient(circle at 30% 25%, #bbf7d0, #16a34a 55%, #166534);
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.7);
+}
+
+.snowfall-flake--ornament.snowfall-flake--gold {
+  background: radial-gradient(circle at 30% 25%, #fef08a, #eab308 55%, #a16207);
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none !important;
+  }
+
+  .xmas-lights {
+    display: none !important;
+  }
+}
+
+/* December Christmas string lights */
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(0.75);
+  }
+}
+
+.xmas-lights {
+  height: 28px;
+  overflow: visible;
+}
+
+.xmas-lights-cable {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #334155 4%,
+    #475569 50%,
+    #334155 96%,
+    transparent 100%
+  );
+}
+
+.xmas-lights-row {
+  position: absolute;
+  top: 0;
+  left: 2%;
+  right: 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.xmas-bulb {
+  position: relative;
+  width: 10px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 50% 50% 45% 45%;
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+}
+
+.xmas-bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 4px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: #64748b;
+}
+
+.xmas-bulb--red {
+  background: radial-gradient(circle at 30% 25%, #fecaca, #dc2626 55%, #991b1b);
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.85);
+}
+
+.xmas-bulb--green {
+  background: radial-gradient(circle at 30% 25%, #bbf7d0, #16a34a 55%, #166534);
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.85);
+}
+
+.xmas-bulb--gold {
+  background: radial-gradient(circle at 30% 25%, #fef08a, #eab308 55%, #a16207);
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.85);
+}
+
+.xmas-bulb--blue {
+  background: radial-gradient(circle at 30% 25%, #bfdbfe, #2563eb 55%, #1e40af);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.85);
+}
