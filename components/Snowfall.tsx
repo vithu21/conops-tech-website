@@ -2,13 +2,11 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
-type ParticleKind = "star" | "snow" | "ornament";
-type OrnamentColor = "red" | "green" | "gold";
+type ParticleKind = "snow" | "ornament";
 
 type Particle = {
   id: number;
   kind: ParticleKind;
-  ornamentColor?: OrnamentColor;
   left: string;
   size: number;
   duration: number;
@@ -18,38 +16,22 @@ type Particle = {
 };
 
 const PARTICLE_COUNT = 70;
-const ORNAMENT_COLORS: OrnamentColor[] = ["red", "green", "gold"];
 
 function kindForIndex(id: number): ParticleKind {
-  const slot = id % 20;
-  if (slot < 8) return "star";
-  if (slot < 15) return "snow";
-  return "ornament";
+  return id % 5 < 3 ? "snow" : "ornament";
 }
 
 function createParticles(): Particle[] {
   return Array.from({ length: PARTICLE_COUNT }, (_, id) => {
     const kind = kindForIndex(id);
     const size =
-      kind === "ornament"
-        ? 16 + Math.random() * 12
-        : kind === "snow"
-          ? 10 + Math.random() * 10
-          : 12 + Math.random() * 12;
+      kind === "ornament" ? 16 + Math.random() * 12 : 10 + Math.random() * 10;
     const duration =
-      kind === "ornament"
-        ? 16 + Math.random() * 8
-        : kind === "snow"
-          ? 10 + Math.random() * 8
-          : 14 + Math.random() * 8;
+      kind === "ornament" ? 16 + Math.random() * 8 : 10 + Math.random() * 8;
 
     return {
       id,
       kind,
-      ornamentColor:
-        kind === "ornament"
-          ? ORNAMENT_COLORS[id % ORNAMENT_COLORS.length]
-          : undefined,
       left: `${Math.random() * 100}%`,
       size,
       duration,
@@ -69,7 +51,7 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * Site-wide mixed festive falling items for December (stars, snow, ornaments).
+ * Site-wide mixed festive falling items for December (blue snow and ornaments).
  * Mounted from the root layout; inactive outside December and when reduced motion is preferred.
  */
 export default function Snowfall() {
@@ -103,28 +85,23 @@ export default function Snowfall() {
       className="snowfall pointer-events-none fixed inset-0 z-[40] overflow-hidden"
       aria-hidden
     >
-      {particles.map((particle) => {
-        const colorClass = particle.ornamentColor
-          ? ` snowfall-flake--${particle.ornamentColor}`
-          : "";
-        return (
-          <span
-            key={particle.id}
-            className={`snowfall-flake snowfall-flake--${particle.kind}${colorClass}`}
-            style={
-              {
-                left: particle.left,
-                width: particle.size,
-                height: particle.size,
-                opacity: particle.opacity,
-                animationDuration: `${particle.duration}s`,
-                animationDelay: `${particle.delay}s`,
-                "--snow-drift": `${particle.drift}px`,
-              } as CSSProperties
-            }
-          />
-        );
-      })}
+      {particles.map((particle) => (
+        <span
+          key={particle.id}
+          className={`snowfall-flake snowfall-flake--${particle.kind}`}
+          style={
+            {
+              left: particle.left,
+              width: particle.size,
+              height: particle.size,
+              opacity: particle.opacity,
+              animationDuration: `${particle.duration}s`,
+              animationDelay: `${particle.delay}s`,
+              "--snow-drift": `${particle.drift}px`,
+            } as CSSProperties
+          }
+        />
+      ))}
     </div>
   );
 }
